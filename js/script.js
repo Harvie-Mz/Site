@@ -59,3 +59,51 @@ const typed = new Typed ('.multiple-text', {
     loop: true 
     
 });
+
+
+const capabilityProjects = [
+  {
+    title: "SkinScan",
+    category: "Vision & Health UI",
+    summary: "Image-based skin check workflow with guided capture, risk disclaimers, and scan history.",
+    stack: ["Web / Mobile UI", "Image Pipeline", "State Sync"],
+    repoUrl: "https://github.com/Harvie-Mz/SkinScan",
+    demoUrl: "#"
+  },
+  {
+    title: "NotionLite",
+    category: "Productivity",
+    summary: "Fast block-based notes and checklists with local persistence and keyboard-first editing.",
+    stack: ["Block Editor", "Local Storage", "Markdown"],
+    repoUrl: "https://github.com/Harvie-Mz/NotionLite",
+    demoUrl: "#"
+  },
+  {
+    title: "AzkarElYom",
+    category: "Daily Utility",
+    summary: "Morning/evening adhkar tracker with counters, RTL typography, and offline support.",
+    stack: ["PWA / Offline", "RTL Layout", "Counters"],
+    repoUrl: "https://github.com/Harvie-Mz/AzkarElYom",
+    demoUrl: "#"
+  }
+];
+
+const grid = document.getElementById("projects-grid");
+
+grid.innerHTML = capabilityProjects.map((project) => `
+  <article class="project-card">
+    <span class="project-tag">${project.category}</span>
+    <h3>${project.title}</h3>
+    <p>${project.summary}</p>
+    <ul class="stack-list">
+      ${project.stack.map((item) => `<li>${item}</li>`).join("")}
+    </ul>
+    <div class="project-links">
+      <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">Code</a>
+      ${project.demoUrl && project.demoUrl !== "#"
+        ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer">Live</a>`
+        : ""}
+    </div>
+  </article>
+`).join("");
+
