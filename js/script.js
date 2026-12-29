@@ -21,7 +21,7 @@ window.onscroll = () =>{
         if (top>= offset && top < offset +height){
             navLinks.forEach(links =>{
                 links.classList.remove('active');
-                document.querySelectorAll('header nav a[href*=' + id + ']').classList.add('active');
+                document.querySelector('header nav a[href*=' + id + ']')?.classList.add('active');
             });
         };
     });
@@ -50,41 +50,27 @@ ScrollReveal().reveal('.home-img, .services-container, .portfolio-box, .contact 
 ScrollReveal().reveal('.home-content h1, .about-img', { origin: 'left' });
 ScrollReveal().reveal('.home-content p, .about-content', {origin:'right'});
 
-// typed js 
-const typed = new Typed ('.multiple-text', {
-    strings: ['System Administrator', 'IT Support Specialist' ],
-    typeSpeed:100,
-    backSpeed:100,
-    backDelay:1000,
-    loop: true 
-    
-});
-
-
 const capabilityProjects = [
   {
     title: "SkinScan",
-    category: "Vision & Health UI",
-    summary: "Image-based skin check workflow with guided capture, risk disclaimers, and scan history.",
-    stack: ["Web / Mobile UI", "Image Pipeline", "State Sync"],
-    repoUrl: "https://github.com/Harvie-Mz/SkinScan",
-    demoUrl: "#"
+    category: "Mobile and machine learning",
+    summary: "A mobile app that uses the phone camera and machine learning to help detect skin diseases.",
+    stack: ["Flutter", "Flask", "TensorFlow"],
+    repoUrl: "https://github.com/Harvie-Mz/Skin_Scan"
   },
   {
-    title: "NotionLite",
-    category: "Productivity",
-    summary: "Fast block-based notes and checklists with local persistence and keyboard-first editing.",
-    stack: ["Block Editor", "Local Storage", "Markdown"],
-    repoUrl: "https://github.com/Harvie-Mz/NotionLite",
-    demoUrl: "#"
+    title: "Notion-lite",
+    category: "Desktop productivity",
+    summary: "My own version of Notion, built as a Windows desktop app.",
+    stack: ["C#", "WPF"],
+    repoUrl: "https://github.com/Harvie-Mz/Notion-lite"
   },
   {
-    title: "AzkarElYom",
-    category: "Daily Utility",
-    summary: "Morning/evening adhkar tracker with counters, RTL typography, and offline support.",
-    stack: ["PWA / Offline", "RTL Layout", "Counters"],
-    repoUrl: "https://github.com/Harvie-Mz/AzkarElYom",
-    demoUrl: "#"
+    title: "Azkar AL Youm",
+    category: "Daily utility",
+    summary: "Morning and evening Azkar with several tasbih methods and the option to add your own.",
+    stack: ["Flutter", "Dart"],
+    repoUrl: "https://github.com/Harvie-Mz/Azkar_Alyom"
   }
 ];
 
@@ -99,7 +85,7 @@ grid.innerHTML = capabilityProjects.map((project) => `
       ${project.stack.map((item) => `<li>${item}</li>`).join("")}
     </ul>
     <div class="project-links">
-      <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">Code</a>
+      <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
       ${project.demoUrl && project.demoUrl !== "#"
         ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer">Live</a>`
         : ""}
