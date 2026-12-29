@@ -46,50 +46,6 @@ ScrollReveal({
 });
 
 ScrollReveal().reveal('.home-content, .heading',{origin:'top'});
-ScrollReveal().reveal('.home-img, .services-container, .portfolio-box, .contact form',{origin:'bottom'});
+ScrollReveal().reveal('.home-img, .projects-grid, .portfolio-box, .contact form',{origin:'bottom'});
 ScrollReveal().reveal('.home-content h1, .about-img', { origin: 'left' });
 ScrollReveal().reveal('.home-content p, .about-content', {origin:'right'});
-
-const capabilityProjects = [
-  {
-    title: "SkinScan",
-    category: "Mobile and machine learning",
-    summary: "A mobile app that uses the phone camera and machine learning to help detect skin diseases.",
-    stack: ["Flutter", "Flask", "TensorFlow"],
-    repoUrl: "https://github.com/Harvie-Mz/Skin_Scan"
-  },
-  {
-    title: "Notion-lite",
-    category: "Desktop productivity",
-    summary: "My own version of Notion, built as a Windows desktop app.",
-    stack: ["C#", "WPF"],
-    repoUrl: "https://github.com/Harvie-Mz/Notion-lite"
-  },
-  {
-    title: "Azkar AL Youm",
-    category: "Daily utility",
-    summary: "Morning and evening Azkar with several tasbih methods and the option to add your own.",
-    stack: ["Flutter", "Dart"],
-    repoUrl: "https://github.com/Harvie-Mz/Azkar_Alyom"
-  }
-];
-
-const grid = document.getElementById("projects-grid");
-
-grid.innerHTML = capabilityProjects.map((project) => `
-  <article class="project-card">
-    <span class="project-tag">${project.category}</span>
-    <h3>${project.title}</h3>
-    <p>${project.summary}</p>
-    <ul class="stack-list">
-      ${project.stack.map((item) => `<li>${item}</li>`).join("")}
-    </ul>
-    <div class="project-links">
-      <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
-      ${project.demoUrl && project.demoUrl !== "#"
-        ? `<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer">Live</a>`
-        : ""}
-    </div>
-  </article>
-`).join("");
-
